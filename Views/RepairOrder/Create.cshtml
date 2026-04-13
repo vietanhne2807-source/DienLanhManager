@@ -1,0 +1,58 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model DienLanhManager.Models.RepairOrder
+
+@{
+    ViewData["Title"] = "Đặt Thợ Điện Lạnh";
+}
+
+<div class="container mt-5">
+    <h2 class="text-primary fw-bold">Gọi Thợ Điện Lạnh Tới Nhà</h2>
+    <p class="text-muted">Nhanh gọn - Thẳng thắn - Không vòng vo báo giá ảo</p>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create">
+                <div class="form-group mb-3">
+                    <label asp-for="CustomerName" class="control-label fw-bold"></label>
+                    <input asp-for="CustomerName" class="form-control" placeholder="Nhập tên của bạn..." />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Phone" class="control-label fw-bold"></label>
+                    <input asp-for="Phone" class="form-control" placeholder="09xx..." />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="ServiceType" class="control-label fw-bold"></label>
+                    <select asp-for="ServiceType" class="form-select">
+                        <option value="Điều hòa">Sửa Điều Hòa</option>
+                        <option value="Máy giặt">Sửa Máy Giặt</option>
+                        <option value="Tủ lạnh">Sửa Tủ Lạnh</option>
+                        <option value="Tủ lạnh">Sửa Bếp Từ</option>
+                        <option value="Tủ lạnh">Sửa Nóng Lạnh</option>
+                        <option value="Tủ lạnh">Sửa TV</option>
+                        <option value="Tủ lạnh">Sửa Máy Bơm</option>
+                        <option value="Tủ lạnh">Sửa Lò Vi Sóng</option>
+                    </select>
+                </div>
+                <div class="form-group mb-4">
+                    <label asp-for="IssueDescription" class="control-label fw-bold"></label>
+                    <textarea asp-for="IssueDescription" class="form-control" rows="3" placeholder="Máy bị kêu to, hay rỉ nước? Cứ tả thực tế vào đây..."></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="GỌI THỢ NGAY" class="btn btn-warning btn-lg fw-bold w-100 shadow-sm" />
+                </div>
+            </form>
+
+            <div class="mt-3">
+                <a asp-action="Index" class="btn btn-outline-secondary w-100 fw-bold shadow-sm">⬅ Quay lại danh sách</a>
+            </div>
+
+        </div>
+    </div>
+</div>

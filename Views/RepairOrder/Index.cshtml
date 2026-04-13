@@ -1,0 +1,193 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ";
+}
+
+<style>
+    .service-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        border-radius: 10px;
+    }
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        border-color: #0d6efd !important;
+    }
+    .icon-box {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="text-center mt-4 mb-5">
+    <h1 class="display-5 fw-bold text-primary">TÌM THỢ ĐIỆN LẠNH 24/7</h1>
+    <p class="text-muted">Có mặt sau 30 phút - Báo giá minh bạch - Không vẽ bệnh</p>
+</div>
+
+<div class="container">
+    <div class="row g-4 text-center">
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 p-4 shadow-sm service-card border-light" onclick="showDetail('Sửa Điều Hòa')">>
+                <div class="icon-box">❄️</div>
+                <h5 class="fw-bold">Sửa Điều Hòa</h5>
+                <p class="text-muted small mb-0">Bơm gas, vệ sinh, sửa block, chảy nước...</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 p-4 shadow-sm service-card border-light" onclick="showDetail('Sửa Máy Giặt')">
+                <div class="icon-box">👕</div>
+                <h5 class="fw-bold">Sửa Máy Giặt</h5>
+                <p class="text-muted small mb-0">Không vắt, kêu to, mất nguồn, lỗi bo mạch...</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 p-4 shadow-sm service-card border-light" onclick="showDetail('Sửa Tủ Lạnh')">
+                <div class="icon-box">🧊</div>
+                <h5 class="fw-bold">Sửa Tủ Lạnh</h5>
+                <p class="text-muted small mb-0">Không lạnh, bám tuyết, hỏng ron cửa...</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 p-4 shadow-sm service-card border-light" onclick="showDetail('Sửa Bếp Từ')">
+                <div class="icon-box">🍳</div>
+                <h5 class="fw-bold">Sửa Bếp Từ</h5>
+                <p class="text-muted small mb-0">Lỗi E0-E9, không nhận nồi, chập cháy...</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 p-4 shadow-sm service-card border-light" onclick="showDetail('Sửa Bình Nóng Lạnh')">
+                <div class="icon-box">🚿</div>
+                <h5 class="fw-bold">Bình Nóng Lạnh</h5>
+                <p class="text-muted small mb-0">Rò điện, không nóng, hỏng thanh sợi đốt...</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 p-4 shadow-sm service-card border-light" onclick="showDetail('Sửa Tivi')">
+                <div class="icon-box">📺</div>
+                <h5 class="fw-bold">Sửa Tivi</h5>
+                <p class="text-muted small mb-0">Mất hình, kẻ sọc màn, có tiếng không hình...</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 p-4 shadow-sm service-card border-light" onclick="showDetail('Sửa Máy Bơm')">
+                <div class="icon-box">🌊</div>
+                <h5 class="fw-bold">Sửa Máy Bơm</h5>
+                <p class="text-muted small mb-0">Máy kêu rít, không lên nước, rò rỉ...</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 p-4 shadow-sm service-card border-light" onclick="showDetail('Sửa Lò Vi Sóng')">
+                <div class="icon-box">☢️</div>
+                <h5 class="fw-bold">Sửa Lò Vi Sóng</h5>
+                <p class="text-muted small mb-0">Không nóng, đĩa không quay, đánh lửa...</p>
+            </div>
+        </div>
+    </div>
+
+            @model IEnumerable<DienLanhManager.Models.RepairOrder>
+
+@{
+    ViewData["Title"] = "Danh Sách Đơn Gọi Thợ";
+}
+
+<div class="container mt-5">
+    <h2 class="text-primary fw-bold">Danh Sách Khách Chờ</h2>
+    <hr />
+    <table class="table table-striped table-hover mt-4 shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Khách Hàng</th>
+                <th>SĐT</th>
+                <th>Dịch Vụ</th>
+                <th>Tình Trạng</th>
+                <th>Ngày Đặt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">Chưa có ai gọi thợ cả.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td class="fw-bold">@item.CustomerName</td>
+                        <td>@item.Phone</td>
+                        <td><span class="badge bg-info text-dark">@item.ServiceType</span></td>
+                        <td>@item.IssueDescription</td>
+                        <td>@item.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+    
+    <div class="mt-4">
+        <a asp-action="Create" class="btn btn-outline-primary shadow-sm">➕ Gọi thêm thợ</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary ms-2 shadow-sm">🏠 Về trang chủ</a>
+    </div>
+</div>
+
+<div class="modal fade" id="serviceModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="modalTitle">Tên Dịch Vụ</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <h6 class="fw-bold text-danger mb-3">🛠️ Quy trình xử lý chuẩn truyền thống:</h6>
+        <ul id="modalSteps" class="text-secondary" style="line-height: 1.8;">
+            </ul>
+      </div>
+      <div class="modal-footer justify-content-between bg-light">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Suy nghĩ thêm</button>
+        <a href="/RepairOrder/Create" class="btn btn-warning fw-bold shadow-sm px-4">
+            🚀 ĐẶT THỢ NGAY
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    // Data mộc mạc, lưu tạm ở Frontend cho nhanh gọn
+    const detailData = {
+        'Sửa Điều Hòa': ['Kiểm tra áp suất gas và độ rò rỉ', 'Vệ sinh dàn lạnh, dàn nóng', 'Đo dòng điện lốc máy', 'Chạy thử và đo nhiệt độ cửa gió'],
+        'Sửa Máy Giặt': ['Kiểm tra mâm giặt, lồng giặt', 'Đo thông mạch bo điện tử', 'Thông tắc đường ống xả/cấp nước', 'Test chế độ vắt cực đại'],
+        'Sửa Tủ Lạnh': ['Kiểm tra độ hở của ron cao su', 'Xả tuyết dàn lạnh thủ công', 'Đo áp suất block làm lạnh', 'Bơm gas lạnh nếu hụt'],
+        'Sửa Bếp Từ': ['Đo mạch mâm từ', 'Kiểm tra sò công suất IGBT', 'Thay cảm biến nhiệt mặt kính', 'Đun thử xoong nước test dòng'],
+        'Bình Nóng Lạnh': ['Kiểm tra rơ-le ngắt nhiệt', 'Súc xả cặn canxi trong bình', 'Thay thanh magie chống ăn mòn', 'Đo dòng rò (Test chống giật)'],
+        'Sửa Tivi': ['Kiểm tra bo nguồn cấp điện', 'Đo điện áp bo cao áp màn hình', 'Thay LED nền (nếu tối hình)', 'Test dải màu và âm thanh'],
+        'Sửa Máy Bơm': ['Kiểm tra tụ khởi động', 'Thay phớt chống rỉ nước', 'Vệ sinh buồng bơm và cánh quạt', 'Đo áp lực cột nước'],
+        'Sửa Lò Vi Sóng': ['Đo cục phóng sóng (Magnetron)', 'Kiểm tra cầu chì cao áp', 'Thay tấm chắn sóng mika', 'Test làm nóng một cốc nước']
+    };
+
+    function showDetail(serviceName) {
+        // Đổi tên trên nóc Modal
+        document.getElementById('modalTitle').innerText = serviceName;
+        
+        // Reset danh sách cũ và bơm danh sách mới vào
+        const ul = document.getElementById('modalSteps');
+        ul.innerHTML = '';
+        
+        if(detailData[serviceName]) {
+            detailData[serviceName].forEach(step => {
+                ul.innerHTML += `<li>${step}</li>`;
+            });
+        } else {
+            ul.innerHTML = '<li>Đang cập nhật quy trình bí truyền...</li>';
+        }
+
+        // Đánh thức cái Modal dậy
+        var myModal = new bootstrap.Modal(document.getElementById('serviceModal'));
+        myModal.show();
+    }
+</script>
